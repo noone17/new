@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#020510" />
+  <title>A Little Memory from 2026 ✨</title>
+
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/nav.css" />
+
+  <!-- Premium fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Noto+Serif+JP:wght@200;300;400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=EB+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════
+       LOADING SCREEN
+  ══════════════════════════════════════ -->
+  <div id="loading-screen">
+    <div class="load-inner">
+      <div class="load-lantern-wrap">
+        <svg class="load-lantern-svg" viewBox="0 0 80 120" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="lg1" cx="45%" cy="40%" r="60%">
+              <stop offset="0%" stop-color="#FFF5CC"/>
+              <stop offset="45%" stop-color="#FFD060"/>
+              <stop offset="100%" stop-color="#E06000"/>
+            </radialGradient>
+          </defs>
+          <ellipse cx="40" cy="58" rx="38" ry="52" fill="url(#lg1)" opacity="0.25"/>
+          <path d="M20 32 Q12 58 15 85 Q20 102 40 106 Q60 102 65 85 Q68 58 60 32 Z" fill="url(#lg1)" stroke="#D4890A" stroke-width="1"/>
+          <path d="M28 32 Q24 58 25 85" stroke="#B87010" stroke-width="0.7" fill="none" opacity="0.6"/>
+          <path d="M40 30 Q40 58 40 86" stroke="#B87010" stroke-width="0.7" fill="none" opacity="0.6"/>
+          <path d="M52 32 Q56 58 55 85" stroke="#B87010" stroke-width="0.7" fill="none" opacity="0.6"/>
+          <ellipse cx="40" cy="32" rx="20" ry="6" fill="#8B4A00" stroke="#D4890A" stroke-width="0.8"/>
+          <ellipse cx="40" cy="100" rx="22" ry="7" fill="#8B4A00" stroke="#D4890A" stroke-width="0.8"/>
+          <ellipse cx="40" cy="26" rx="14" ry="5" fill="#6B3000"/>
+          <ellipse cx="40" cy="58" rx="13" ry="20" fill="#FFFACD" opacity="0.55"/>
+          <text x="31" y="65" font-family="serif" font-size="13" fill="#7A3800" opacity="0.9">願</text>
+          <line x1="30" y1="107" x2="26" y2="120" stroke="#6B3000" stroke-width="1"/>
+          <line x1="40" y1="108" x2="40" y2="120" stroke="#6B3000" stroke-width="1"/>
+          <line x1="50" y1="107" x2="54" y2="120" stroke="#6B3000" stroke-width="1"/>
+        </svg>
+        <div class="load-glow-ring"></div>
+      </div>
+      <div class="load-title">
+        <span class="load-jp">新年快樂</span>
+      </div>
+      <div class="load-text">Preparing something special for you...</div>
+      <div class="loading-bar"><div class="loading-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       GLOBAL UI
+  ══════════════════════════════════════ -->
+  <button id="music-btn" class="music-btn" title="Toggle music" aria-label="Toggle music">
+    <svg class="music-icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M9 18V5l12-2v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="6" cy="18" r="3" stroke="currentColor" stroke-width="1.5"/>
+      <circle cx="18" cy="16" r="3" stroke="currentColor" stroke-width="1.5"/>
+    </svg>
+    <div class="music-mute-line"></div>
+  </button>
+
+  <!-- ══════════════════════════════════════
+       CINEMATIC NAVIGATION
+  ══════════════════════════════════════ -->
+  <nav id="cinematic-nav" class="cinematic-nav" aria-label="Scene navigation" role="navigation">
+
+    <!-- Scene-name tooltip (shown on lantern hover) -->
+    <div id="nav-scene-label" class="nav-scene-label" aria-live="polite"></div>
+
+    <!-- Progress bar (thin gold line above the panel) -->
+    <div class="nav-progress-bar">
+      <div id="nav-progress-fill" class="nav-progress-fill"></div>
+    </div>
+
+    <!-- Main navigation panel -->
+    <div class="nav-panel">
+
+      <!-- Previous button -->
+      <button id="nav-prev" class="nav-ctrl nav-ctrl-prev" aria-label="Previous scene" title="Previous">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="nav-ctrl-label">前</span>
+      </button>
+
+      <!-- Six lantern scene selectors -->
+      <div class="nav-lanterns" role="tablist" aria-label="Scenes">
+
+        <button class="nav-lantern active" data-scene="1" role="tab" aria-selected="true" aria-label="Scene 1: Opening">
+          <div class="lantern-wrap">
+            <svg class="lantern-svg" viewBox="0 0 36 54" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="lg-1" cx="40%" cy="38%" r="60%">
+                  <stop offset="0%" stop-color="#FFF5CC"/>
+                  <stop offset="50%" stop-color="#FFB020"/>
+                  <stop offset="100%" stop-color="#C85000"/>
+                </radialGradient>
+              </defs>
+              <ellipse cx="18" cy="27" rx="17" ry="24" fill="url(#lg-1)" opacity="0.22" class="lantern-halo"/>
+              <path d="M9 14 Q6 27 7.5 38 Q9.5 46 18 48 Q26.5 46 28.5 38 Q30 27 27 14 Z" fill="url(#lg-1)" class="lantern-body"/>
+              <path d="M12 14 Q10.5 27 11 38" stroke="#B86008" stroke-width="0.6" fill="none" opacity="0.5"/>
+              <path d="M18 13 Q18 27 18 39" stroke="#B86008" stroke-width="0.6" fill="none" opacity="0.5"/>
+              <path d="M24 14 Q25.5 27 25 38" stroke="#B86008" stroke-width="0.6" fill="none" opacity="0.5"/>
+              <ellipse cx="18" cy="14" rx="9" ry="3" fill="#8B4800" stroke="#D4A020" stroke-width="0.6"/>
+              <ellipse cx="18" cy="45" rx="10" ry="3.5" fill="#8B4800" stroke="#D4A020" stroke-width="0.6"/>
+              <ellipse cx="18" cy="12" rx="6.5" ry="2.5" fill="#6B3000"/>
+              <ellipse cx="18" cy="27" rx="6" ry="9" fill="#FFFACD" opacity="0.5" class="lantern-inner"/>
+              <text x="14.5" y="30" font-family="'Noto Serif JP',serif" font-size="6" fill="#7A3800" opacity="0.9">願</text>
+              <line x1="13.5" y1="48.5" x2="12" y2="54" stroke="#6B3000" stroke-width="0.8"/>
+              <line x1="18" y1="49" x2="18" y2="54" stroke="#6B3000" stroke-width="0.8"/>
+              <line x1="22.5" y1="48.5" x2="24" y2="54" stroke="#6B3000" stroke-width="0.8"/>
+            </svg>
+            <div class="lantern-glow"></div>
+          </div>
+          <span class="lantern-num">01</span>
+        </button>
+
+        <button class="nav-lantern" data-scene="2" role="tab" aria-selected="false" aria-label="Scene 2: Festival">
+          <div class="lantern-wrap">
+            <svg class="lantern-svg" viewBox="0 0 36 54" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="lg-2" cx="40%" cy="38%" r="60%">
+                  <stop offset="0%" stop-color="#FFF5CC"/>
+                  <stop offset="50%" stop-color="#FFB020"/>
+                  <stop offset="100%" stop-color="#C85000"/>
+                </radialGradient>
+              </defs>
+              <ellipse cx="18" cy="27" rx="17" ry="24" fill="url(#lg-2)" opacity="0.22" class="lantern-halo"/>
+              <path d="M9 14 Q6 27 7.5 38 Q9.5 46 18 48 Q26.5 46 28.5 38 Q30 27 27 14 Z" fill="url(#lg-2)" class="lantern-body"/>
+              <path d="M12 14 Q10.5 27 11 38" stroke="#B86008" stroke-width="0.6" fill="none" opacity="0.5"/>
+              <path d="M18 13 Q18 27 18 39" stroke="#B86008" stroke-width="0.6" fill="none" opacity="0.5"/>
+              <path d="M24 14 Q25.5 27 25 38" stroke="#B86008" stroke-width="0.6" fill="none" opacity="0.5"/>
+              <ellipse cx="18" cy="14" rx="9" ry="3" fill="#8B4800" stroke="#D4A020" stroke-width="0.6"/>
+              <ellipse cx="18" cy="45" rx="10" ry="3.5" fill="#8B4800" stroke="#D4A020" stroke-width="0.6"/>
+              <ellipse cx="18" cy="12" rx="6.5" ry="2.5" fill="#6B3000"/>
+              <ellipse cx="18" cy="27" rx="6" ry="9" fill="#FFFACD" opacity="0.5" class="lantern-inner"/>
+              <text x="14.5" y="30" font-family="'Noto Serif JP',serif" font-size="6" fill="#7A3800" opacity="0.9">祭</text>
+              <line x1="13.5" y1="48.5" x2="12" y2="54" stroke="#6B3000" stroke-width="0.8"/>
+              <line x1="18" y1="49" x2="18" y2="54" stroke="#6B3000" stroke-width="0.8"/>
+              <line x1="22.5" y1="48.5" x2="24" y2="54" stroke="#6B3000" stroke-width="0.8"/>
+            </svg>
+            <div class="lantern-glow"></div>
+          </div>
+          <span class="lantern-num">02</span>
+        </button>
+
+        <button class="nav-lantern" data-scene="3" role="tab" aria-selected="false" aria-label="Scene 3: Memory">
+          <div class="lantern-wrap">
+            <svg class="lantern-svg" viewBox="0 0 36 54" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="lg-3" cx="40%" cy="38%" r="60%">
+                  <stop offset="0%" stop-color="#FFF5CC"/>
+                  <stop offset="50%" stop-color="#FFB020"/>
+                  <stop offset="100%" stop-color="#C85000"/>
+                </radialGradient>
+              </defs>
+              <ellipse cx="18" cy="27" rx="17" ry="24" fill="url(#lg-3)" opacity="0.22" class="lantern-halo"/>
+              <path d="M9 14 Q6 27 7.5 38 Q9.5 46 18 48 Q26.5 46 28.5 38 Q30 27 27 14 Z" fill="url(#lg-3)" class="lantern-body"/>
+              <path d="M12 14 Q10.5 27 11 38" stroke="#B86008" stroke-width="0.6" fill="none" opacity="0.5"/>
+              <path d="M18 13 Q18 27 18 39" stroke="#B86008" stroke-width="0.6" fill="none" opacity="0.5"/>
+              <path d="M24 14 Q25.5 27 25 38" stroke="#B86008" stroke-width="0.6" fill="none" opacity="0.5"/>
+              <ellipse cx="18" cy="14" rx="9" ry="3" fill="#8B4800" stroke="#D4A020" stroke-width="0.6"/>
+              <ellipse cx="18" cy="45" rx="10" ry="3.5" fill="#8B4800" stroke="#D4A020" stroke-width="0.6"/>
+              <ellipse cx="18" cy="12" rx="6.5" ry="2.5" fill="#6B3000"/>
+              <ellipse cx="18" cy="27" rx="6" ry="9" fill="#FFFACD" opacity="0.5" class="lantern-inner"/>
+              <text x="14.5" y="30" font-family="'Noto Serif JP',serif" font-size="6" fill="#7A3800" opacity="0.9">憶</text>
+              <line x1="13.5" y1="48.5" x2="12" y2="54" stroke="#6B3000" stroke-width="0.8"/>
+              <line x1="18" y1="49" x2="18" y2="54" stroke="#6B3000" stroke-width="0.8"/>
+              <line x1="22.5" y1="48.5" x2="24" y2="54" stroke="#6B3000" stroke-width="0.8"/>
+            </svg>
+            <div class="lantern-glow"></div>
+          </div>
+          <span class="lantern-num">03</span>
+        </button>
+
+        <button class="nav-lantern" data-scene="4" role="tab" aria-selected="false" aria-label="Scene 4: Wishes">
+          <div class="lantern-wrap">
+            <svg class="lantern-svg" viewBox="0 0 36 54" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="lg-4" cx="40%" cy="38%" r="60%">
+                  <stop offset="0%" stop-color="#FFF5CC"/>
+                  <stop offset="50%" stop-color="#FFB020"/>
+                  <stop offset="100%" stop-color="#C85000"/>
+                </radialGradient>
+              </defs>
+              <ellipse cx="18" cy="27" rx="17" ry="24" fill="url(#lg-4)" opacity="0.22" class="lantern-halo"/>
+              <path d="M9 14 Q6 27 7.5 38 Q9.5 46 18 48 Q26.5 46 28.5 38 Q30 27 27 14 Z" fill="url(#lg-4)" class="lantern-body"/>
+              <path d="M12 14 Q10.5 27 11 38" stroke="#B86008" stroke-width="0.6" fill="none" opacity="0.5"/>
+              <path d="M18 13 Q18 27 18 39" stroke="#B86008" stroke-width="0.6" fill="none" opacity="0.5"/>
+              <path d="M24 14 Q25.5 27 25 38" stroke="#B86008" stroke-width="0.6" fill="none" opacity="0.5"/>
+              <ellipse cx="18" cy="14" rx="9" ry="3" fill="#8B4800" stroke="#D4A020" stroke-width="0.6"/>
+              <ellipse cx="18" cy="45" rx="10" ry="3.5" fill="#8B4800" stroke="#D4A020" stroke-width="0.6"/>
+              <ellipse cx="18" cy="12" rx="6.5" ry="2.5" fill="#6B3000"/>
+              <ellipse cx="18" cy="27" rx="6" ry="9" fill="#FFFACD" opacity="0.5" class="lantern-inner"/>
+              <text x="14.5" y="30" font-family="'Noto Serif JP',serif" font-size="6" fill="#7A3800" opacity="0.9">願</text>
+              <line x1="13.5" y1="48.5" x2="12" y2="54" stroke="#6B3000" stroke-width="0.8"/>
+              <line x1="18" y1="49" x2="18" y2="54" stroke="#6B3000" stroke-width="0.8"/>
+              <line x1="22.5" y1="48.5" x2="24" y2="54" stroke="#6B3000" stroke-width="0.8"/>
+            </svg>
+            <div class="lantern-glow"></div>
+          </div>
+          <span class="lantern-num">04</span>
+        </button>
+
+        <button class="nav-lantern" data-scene="5" role="tab" aria-selected="false" aria-label="Scene 5: New Year">
+          <div class="lantern-wrap">
+            <svg class="lantern-svg" viewBox="0 0 36 54" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="lg-5" cx="40%" cy="38%" r="60%">
+                  <stop offset="0%" stop-color="#FFF5CC"/>
+                  <stop offset="50%" stop-color="#FFB020"/>
+                  <stop offset="100%" stop-color="#C85000"/>
+                </radialGradient>
+              </defs>
+              <ellipse cx="18" cy="27" rx="17" ry="24" fill="url(#lg-5)" opacity="0.22" class="lantern-halo"/>
+              <path d="M9 14 Q6 27 7.5 38 Q9.5 46 18 48 Q26.5 46 28.5 38 Q30 27 27 14 Z" fill="url(#lg-5)" class="lantern-body"/>
+              <path d="M12 14 Q10.5 27 11 38" stroke="#B86008" stroke-width="0.6" fill="none" opacity="0.5"/>
+              <path d="M18 13 Q18 27 18 39" stroke="#B86008" stroke-width="0.6" fill="none" opacity="0.5"/>
+              <path d="M24 14 Q25.5 27 25 38" stroke="#B86008" stroke-width="0.6" fill="none" opacity="0.5"/>
+              <ellipse cx="18" cy="14" rx="9" ry="3" fill="#8B4800" stroke="#D4A020" stroke-width="0.6"/>
+              <ellipse cx="18" cy="45" rx="10" ry="3.5" fill="#8B4800" stroke="#D4A020" stroke-width="0.6"/>
+              <ellipse cx="18" cy="12" rx="6.5" ry="2.5" fill="#6B3000"/>
+              <ellipse cx="18" cy="27" rx="6" ry="9" fill="#FFFACD" opacity="0.5" class="lantern-inner"/>
+              <text x="14.5" y="30" font-family="'Noto Serif JP',serif" font-size="6" fill="#7A3800" opacity="0.9">新</text>
+              <line x1="13.5" y1="48.5" x2="12" y2="54" stroke="#6B3000" stroke-width="0.8"/>
+              <line x1="18" y1="49" x2="18" y2="54" stroke="#6B3000" stroke-width="0.8"/>
+              <line x1="22.5" y1="48.5" x2="24" y2="54" stroke="#6B3000" stroke-width="0.8"/>
+            </svg>
+            <div class="lantern-glow"></div>
+          </div>
+          <span class="lantern-num">05</span>
+        </button>
+
+      </div><!-- end .nav-lanterns -->
+
+      <!-- Continue button -->
+      <button id="nav-next" class="nav-ctrl nav-ctrl-next" aria-label="Continue to next scene" title="Continue">
+        <span class="nav-ctrl-label">続</span>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+
+    </div><!-- end .nav-panel -->
+
+    <!-- Scene counter -->
+    <div class="nav-counter" aria-live="polite">
+      <span id="nav-current">01</span>
+      <span class="nav-sep">―</span>
+      <span class="nav-total">05</span>
+    </div>
+
+  </nav><!-- end #cinematic-nav -->
+
+  <!-- Sakura transition overlay canvas -->
+  <canvas id="transition-canvas" class="transition-canvas" aria-hidden="true"></canvas>
+
+  <!-- Progress dots (kept for backwards compat but hidden) -->
+  <div id="progress-dots" class="progress-dots" aria-hidden="true" style="display:none"></div>
+
+  <!-- ══════════════════════════════════════
+       SCENE 1 – THE OPENING
+  ══════════════════════════════════════ -->
+  <section id="scene-1" class="scene active">
+    <canvas id="scene1-canvas" class="scene-canvas layer-bg"></canvas>
+    <canvas id="stars1-canvas" class="scene-canvas layer-stars"></canvas>
+    <div class="sakura-layer" id="sakura-1"></div>
+    <div class="scene-content scene1-content">
+      <div class="text-box" id="scene1-texts">
+        <p class="story-text" data-delay="0">Hey, before you step into 2027...</p>
+        <p class="story-text" data-delay="1">It's been almost a year since we first met.</p>
+        <p class="story-text" data-delay="2">And I'm genuinely glad our paths crossed.</p>
+        <p class="story-text" data-delay="3">Can I have a minute of your time?</p>
+      </div>
+      <button id="btn-start" class="cta-btn hidden">
+        <span class="btn-text">Let's go</span>
+        <span class="btn-ornament">✦</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SCENE 2 – FESTIVAL STREET
+  ══════════════════════════════════════ -->
+  <section id="scene-2" class="scene">
+    <canvas id="scene2-canvas" class="scene-canvas layer-bg"></canvas>
+    <div class="sakura-layer" id="sakura-2"></div>
+    <div class="scene-content scene2-content">
+      <div class="text-box" id="scene2-texts">
+        <p class="story-text" data-delay="0">2026 was a year full of different experiences.</p>
+        <p class="story-text" data-delay="1">Some ordinary days, some unexpected moments...</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SCENE 3 – THE BRIDGE
+  ══════════════════════════════════════ -->
+  <section id="scene-3" class="scene">
+    <canvas id="scene3-canvas" class="scene-canvas layer-bg"></canvas>
+    <canvas id="scene3-coffee-canvas" class="scene-canvas layer-bg scene3-coffee-canvas" aria-hidden="true"></canvas>
+    <canvas id="stars3-canvas" class="scene-canvas layer-stars"></canvas>
+    <div class="sakura-layer" id="sakura-3"></div>
+    <div class="scene-content scene3-content">
+      <div class="text-box" id="scene3-texts">
+        <p class="story-text" data-delay="0">We didn't meet many times.</p>
+        <p class="story-text" data-delay="1">Just a few moments, just three meetings...</p>
+        <p class="story-text" data-delay="2">But I'm genuinely happy that I got to know you.</p>
+        <p class="story-text" data-delay="3">Meeting you was one of the best parts of my whole year, 2026.</p>
+        <p class="story-text" data-delay="4">You were the best unplanned thing that happened to me this year.</p>
+        <p class="story-text" data-delay="5">I'm really glad I got to spend those moments with you.</p>
+        <p class="story-text story-text--coffee" data-delay="6">There was one little thing I didn't get to do in 2026...</p>
+        <p class="story-text story-text--coffee story-text--coffee-main" data-delay="7">...have a coffee with you. ☕</p>
+        <p class="story-text story-text--coffee" data-delay="8">Maybe 2027 will be kinder to that little wish. 😊</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SCENE 4 – WISHES
+  ══════════════════════════════════════ -->
+  <section id="scene-4" class="scene">
+    <canvas id="scene4-canvas" class="scene-canvas layer-bg"></canvas>
+    <div class="sakura-layer" id="sakura-4"></div>
+    <div class="scene-content scene4-content">
+      <div class="text-box" id="scene4-texts">
+        <p class="story-text header-text" data-delay="0">And a few little wishes for you in 2027...</p>
+        <div class="wish-card hidden" id="wish-1">
+          <span class="wish-number">一</span>
+          <p class="wish-body">First, please try not to visit hospitals this year. 😂</p>
+        </div>
+        <div class="wish-card hidden" id="wish-2">
+          <span class="wish-number">二</span>
+          <p class="wish-body">Second, don't forget to study that thing you told me about last year. I'm still waiting!</p>
+        </div>
+        <div class="wish-card hidden" id="wish-3">
+          <span class="wish-number">三</span>
+          <p class="wish-body">Most importantly, take care of yourself and keep smiling. 🌸</p>
+        </div>
+        <p class="story-text closing-wish" data-delay="4">I hope you achieve everything you've been planning for.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SCENE 5 – FIREWORKS & SKY LANTERN FINALE
+       Merged finale: fireworks → HNY messages → auto lantern release
+  ══════════════════════════════════════ -->
+  <section id="scene-5" class="scene">
+    <canvas id="fireworks-canvas" class="scene-canvas layer-bg"></canvas>
+    <canvas id="lantern-canvas" class="scene-canvas layer-bg"></canvas>
+    <canvas id="stars5-canvas" class="scene-canvas layer-stars"></canvas>
+    <div class="scene-content scene5-content">
+      <!-- New Year messages (shown during fireworks) -->
+      <div class="text-box" id="scene5-texts" style="display:none;">
+        <p class="story-text happy-ny" data-delay="0">HAPPY NEW YEAR 2027!</p>
+        <p class="story-text" data-delay="1">A new year, a new chapter, and hopefully many more beautiful memories.</p>
+        <p class="story-text" data-delay="2">I wish I get to spend another year with you.</p>
+        <p class="story-text" data-delay="3">And I hope our paths cross a little more often in 2027.</p>
+      </div>
+
+      <!-- Wish text (shown during lantern animation) -->
+      <div id="scene5-wish-text" class="scene5-wish" style="opacity: 0;">
+        <p class="story-text">Before this year begins, I have one little wish...</p>
+      </div>
+
+      <!-- Final messages (shown with lanterns) -->
+      <div id="final-messages" class="final-messages hidden">
+        <p class="final-text">I hope 2027 gives you everything that makes your heart happy.</p>
+        <p class="final-text">Thank you for being one of my favourite memories of 2026.</p>
+        <p class="final-text final-ny">Happy New Year! ❤️</p>
+        <button id="btn-replay" class="replay-btn">↺ &nbsp;Replay the experience</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       AUDIO
+  ══════════════════════════════════════ -->
+  <audio id="audio-bg" loop preload="none">
+    <source src="https://cdn.pixabay.com/audio/2024/01/09/audio_7026f8df6b.mp3" type="audio/mpeg"/>
+  </audio>
+  <audio id="audio-fireworks" preload="none">
+    <source src="https://cdn.pixabay.com/audio/2022/07/26/audio_124d2c3c7a.mp3" type="audio/mpeg"/>
+  </audio>
+  <audio id="audio-lantern" preload="none">
+    <source src="https://cdn.pixabay.com/audio/2021/08/09/audio_b9e418f8c9.mp3" type="audio/mpeg"/>
+  </audio>
+
+  <!-- ══════════════════════════════════════
+       SCRIPTS
+  ══════════════════════════════════════ -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="js/stars.js"></script>
+  <script src="js/sakura.js"></script>
+  <script src="js/fireworks.js"></script>
+  <script src="js/lanterns.js"></script>
+  <script src="js/scenes.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

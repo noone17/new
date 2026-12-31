@@ -1,0 +1,352 @@
+/* ═══════════════════════════════════════════════════════
+   nav.css  –  Cinematic Japanese Lantern Navigation
+   Floating glassmorphism panel with SVG lantern selectors
+   ═══════════════════════════════════════════════════════ */
+
+/* ── Panel container ── */
+.cinematic-nav {
+  position: fixed;
+  bottom: clamp(16px, 3.5vh, 28px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3000;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+
+  /* Start hidden, revealed after boot */
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s ease, transform 0.5s ease;
+}
+.cinematic-nav.visible {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* Scene 6 finale: fade nav to near-invisible so lanterns dominate */
+.cinematic-nav.finale-mode {
+  opacity: 0.15;
+}
+.cinematic-nav.finale-mode:hover,
+.cinematic-nav.finale-mode:focus-within {
+  opacity: 0.85;
+}
+
+/* ── Scene-name tooltip ── */
+.nav-scene-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(0.68rem, 1.4vw, 0.82rem);
+  letter-spacing: 0.18em;
+  color: rgba(245, 200, 66, 0.85);
+  text-shadow: 0 0 16px rgba(245,200,66,0.5);
+  text-align: center;
+  height: 1.2em;
+  margin-bottom: 6px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  white-space: nowrap;
+}
+.nav-scene-label.visible {
+  opacity: 1;
+}
+
+/* ── Progress bar ── */
+.nav-progress-bar {
+  width: calc(100% - 24px);
+  max-width: 420px;
+  height: 1px;
+  background: rgba(245,200,66,0.12);
+  border-radius: 1px;
+  overflow: hidden;
+  margin-bottom: 0;
+}
+.nav-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--c-gold-dim), var(--c-gold));
+  box-shadow: 0 0 6px rgba(245,200,66,0.6);
+  transition: width 0.7s cubic-bezier(0.25,0.1,0.1,1);
+  width: 16.67%; /* scene 1 of 6 */
+}
+
+/* ── Main glass panel ── */
+.nav-panel {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 2vw, 18px);
+  padding: clamp(8px, 1.5vh, 12px) clamp(14px, 2.5vw, 24px);
+
+  background: rgba(4, 9, 28, 0.72);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+
+  border: 1px solid rgba(245,200,66,0.18);
+  border-radius: 50px;
+
+  box-shadow:
+    0 8px 32px rgba(0,0,0,0.6),
+    0 0 0 0.5px rgba(245,200,66,0.08) inset,
+    0 1px 0 rgba(245,200,66,0.12) inset;
+}
+
+/* ── Prev / Next controls ── */
+.nav-ctrl {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  background: none;
+  border: 1px solid rgba(245,200,66,0.18);
+  border-radius: 24px;
+  color: rgba(240,232,208,0.6);
+  cursor: pointer;
+  font-family: 'Noto Serif JP', serif;
+  font-size: clamp(0.7rem, 1.3vw, 0.78rem);
+  letter-spacing: 0.1em;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.nav-ctrl svg { width: 14px; height: 14px; flex-shrink: 0; }
+.nav-ctrl-label {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.72rem;
+  opacity: 0.75;
+}
+.nav-ctrl:hover {
+  color: var(--c-gold);
+  border-color: rgba(245,200,66,0.45);
+  background: rgba(245,200,66,0.06);
+  transform: scale(1.04);
+}
+.nav-ctrl:active { transform: scale(0.97); }
+.nav-ctrl:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ── Lanterns container ── */
+.nav-lanterns {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(6px, 1.4vw, 12px);
+}
+
+/* ── Individual lantern button ── */
+.nav-lantern {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 2px 4px;
+  position: relative;
+  transition: transform 0.3s cubic-bezier(0.17,0.89,0.32,1.28);
+}
+.nav-lantern:hover { transform: translateY(-5px) scale(1.05); }
+.nav-lantern:active { transform: translateY(-2px) scale(0.98); }
+.nav-lantern:focus-visible {
+  outline: 1px solid rgba(245,200,66,0.5);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Lantern SVG wrapper */
+.lantern-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Lantern SVG sizing */
+.lantern-svg {
+  width: clamp(20px, 3.5vw, 30px);
+  height: auto;
+  display: block;
+  transition: filter 0.4s ease;
+}
+
+/* ── Glow disc under each lantern ── */
+.lantern-glow {
+  width: clamp(28px, 5vw, 44px);
+  height: clamp(8px, 1.4vw, 12px);
+  border-radius: 50%;
+  margin-top: -4px;
+  background: radial-gradient(ellipse, rgba(255,160,30,0.0) 0%, transparent 70%);
+  transition: background 0.4s ease;
+  pointer-events: none;
+}
+
+/* Scene number */
+.lantern-num {
+  font-family: 'EB Garamond', serif;
+  font-size: clamp(0.52rem, 1vw, 0.62rem);
+  letter-spacing: 0.08em;
+  color: rgba(240,232,208,0.25);
+  transition: color 0.3s ease;
+  line-height: 1;
+}
+
+/* ══════════════════════════════════════════
+   LANTERN STATES
+   dim < visited < active
+══════════════════════════════════════════ */
+
+/* Dim / unvisited */
+.nav-lantern .lantern-body { opacity: 0.22; }
+.nav-lantern .lantern-halo { opacity: 0; }
+.nav-lantern .lantern-inner { opacity: 0; }
+.nav-lantern .lantern-svg {
+  filter: brightness(0.45) saturate(0.4);
+}
+
+/* Visited (completed) */
+.nav-lantern.visited .lantern-body { opacity: 0.55; }
+.nav-lantern.visited .lantern-halo { opacity: 0.14; }
+.nav-lantern.visited .lantern-inner { opacity: 0.25; }
+.nav-lantern.visited .lantern-svg {
+  filter: brightness(0.72) saturate(0.7);
+}
+.nav-lantern.visited .lantern-num {
+  color: rgba(240,232,208,0.45);
+}
+.nav-lantern.visited .lantern-glow {
+  background: radial-gradient(ellipse, rgba(255,140,20,0.18) 0%, transparent 70%);
+}
+
+/* Active (current scene) */
+.nav-lantern.active .lantern-body { opacity: 1; }
+.nav-lantern.active .lantern-halo { opacity: 0.4; }
+.nav-lantern.active .lantern-inner { opacity: 0.7; }
+.nav-lantern.active .lantern-svg {
+  filter:
+    drop-shadow(0 0 6px rgba(255,180,30,0.9))
+    drop-shadow(0 0 14px rgba(255,100,0,0.5))
+    brightness(1.1);
+  animation: lanternActiveFloat 2.8s ease-in-out infinite;
+}
+.nav-lantern.active .lantern-num {
+  color: var(--c-gold);
+  text-shadow: 0 0 8px rgba(245,200,66,0.6);
+}
+.nav-lantern.active .lantern-glow {
+  background: radial-gradient(ellipse, rgba(255,180,30,0.45) 0%, transparent 70%);
+  animation: glowPulseNav 2.8s ease-in-out infinite;
+}
+
+@keyframes lanternActiveFloat {
+  0%,100% { transform: translateY(0) rotate(-1deg); }
+  50%      { transform: translateY(-4px) rotate(1deg); }
+}
+@keyframes glowPulseNav {
+  0%,100% { opacity: 0.6; transform: scaleX(0.9); }
+  50%      { opacity: 1;   transform: scaleX(1.15); }
+}
+
+/* Hover state: brighten regardless of current state */
+.nav-lantern:hover .lantern-svg {
+  filter:
+    drop-shadow(0 0 8px rgba(255,180,30,0.8))
+    drop-shadow(0 0 18px rgba(255,100,0,0.4))
+    brightness(1.05) !important;
+}
+.nav-lantern:hover .lantern-glow {
+  background: radial-gradient(ellipse, rgba(255,180,30,0.35) 0%, transparent 70%) !important;
+}
+.nav-lantern:hover .lantern-num {
+  color: rgba(245,200,66,0.75);
+}
+
+/* ── Scene counter ── */
+.nav-counter {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(0.62rem, 1.2vw, 0.72rem);
+  letter-spacing: 0.22em;
+  color: rgba(240,232,208,0.35);
+  text-align: center;
+  margin-top: 5px;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+#nav-current {
+  color: rgba(245,200,66,0.65);
+  font-size: clamp(0.68rem, 1.3vw, 0.78rem);
+  transition: all 0.4s ease;
+}
+.nav-sep { opacity: 0.4; }
+
+/* ═══════════════════════════════════════════════════
+   SCENE CONTENT SAFE AREA
+   The nav panel is ~80–95px tall, sitting at
+   bottom: clamp(16px,3.5vh,28px).
+   The --nav-safe CSS variable in main.css gives all
+   scene-content enough bottom padding to clear it.
+   No !important overrides needed here.
+   ═══════════════════════════════════════════════════ */
+
+/* ═══════════════════════════════════════════════════
+   SAKURA TRANSITION OVERLAY PETALS
+   ═══════════════════════════════════════════════════ */
+@keyframes transitionPetalFade {
+  0%   { opacity: 0; }
+  15%  { opacity: 1; }
+  80%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+.transition-canvas.active {
+  animation: transitionPetalFade 1.4s ease forwards;
+}
+
+/* ═══════════════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════════════ */
+@media (max-width: 480px) {
+  .nav-panel {
+    gap: clamp(6px, 1.8vw, 10px);
+    padding: 8px 12px;
+  }
+  .lantern-svg { width: clamp(18px, 5vw, 24px); }
+  .nav-ctrl { padding: 5px 8px; }
+  .nav-ctrl-label { display: none; }
+  .nav-ctrl svg { width: 16px; height: 16px; }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .cinematic-nav {
+    bottom: 8px;
+  }
+  .nav-panel {
+    padding: 5px 12px;
+    gap: 8px;
+  }
+  .lantern-svg { width: 18px; }
+  .nav-counter { display: none; }
+}
+
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .cinematic-nav {
+    bottom: calc(env(safe-area-inset-bottom) + clamp(16px,3.5vh,28px));
+  }
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .nav-lantern.active .lantern-svg { animation: none !important; }
+  .nav-lantern.active .lantern-glow { animation: none !important; }
+  .nav-ctrl,
+  .nav-lantern { transition: none !important; }
+}

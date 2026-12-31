@@ -1,0 +1,11 @@
+{
+  "name": "newyear2027",
+  "version": "1.0.0",
+  "description": "A Little Memory from 2026 – Japanese New Year Experience",
+  "scripts": {
+    "start": "python3 -m http.server 3000",
+    "dev":   "python3 -m http.server 3000"
+  },
+  "keywords": ["japanese", "newyear", "animation"],
+  "license": "UNLICENSED"
+}
