@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "A Little Memory from 2026 – Japanese New Year Experience",
   "scripts": {
-    "build": "python3 -c \"from pathlib import Path; required=['index.html','css/main.css','css/animations.css','css/nav.css','js/stars.js','js/sakura.js','js/fireworks.js','js/lanterns.js','js/scenes.js','js/nav.js','js/main.js']; missing=[p for p in required if not Path(p).is_file()]; assert not missing, 'Missing: '+', '.join(missing); print('Static build passed')\"",
+    "build": "python3 -c \"from pathlib import Path; import shutil; required=['index.html','my-lady.html','css','js','assets']; missing=[p for p in required if not Path(p).exists()]; assert not missing, 'Missing: '+', '.join(missing); out=Path('public'); shutil.rmtree(out, ignore_errors=True); out.mkdir(); shutil.copy2('index.html', out/'index.html'); shutil.copy2('my-lady.html', out/'my-lady.html'); shutil.copytree('css', out/'css'); shutil.copytree('js', out/'js'); shutil.copytree('assets', out/'assets'); print('Static build passed')\"",
     "start": "python3 -m http.server 3000",
     "dev": "python3 -m http.server 3000"
   },
