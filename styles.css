@@ -1,0 +1,303 @@
+/* ============================================================
+   FOR FATIMA — styles.css
+   The Complete Poem
+   Colors:
+     --navy:  #07111F  midnight navy
+     --deep:  #10243A  deep blue
+     --gold:  #E8D8B0  muted gold
+     --ivory: #F5F1E8  warm ivory
+============================================================ */
+
+/* ── Reset & Base ─────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --navy:  #07111F;
+  --deep:  #10243A;
+  --gold:  #E8D8B0;
+  --ivory: #F5F1E8;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans:  'DM Sans', 'Inter', sans-serif;
+  --script:'Great Vibes', cursive;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--navy);
+  color: var(--ivory);
+  font-family: var(--sans);
+  overflow-x: hidden;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Section base ─────────────────────────────────────────── */
+.section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* ── Geo bottom divider ───────────────────────────────────── */
+.geo-bottom {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* ============================================================
+   POEM SECTION
+============================================================ */
+.section--poem {
+  background: linear-gradient(to bottom, #07111F 0%, #0A1928 55%, #07111F 100%);
+  min-height: 100vh;
+  padding: 8vh 2rem 6vh;
+  align-items: center;
+}
+
+/* Twinkling stars canvas */
+#poem-stars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Crescent moon */
+.poem-moon {
+  position: absolute;
+  top: 5vh;
+  right: 8vw;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow:
+    inset -15px -2px 0 3px rgba(232,216,176,0.55),
+    0 0 28px rgba(232,216,176,0.09);
+  z-index: 1;
+  pointer-events: none;
+  animation: moonPulse 5s ease-in-out infinite;
+}
+
+@keyframes moonPulse {
+  0%, 100% { opacity: 0.7; }
+  50%       { opacity: 1;   }
+}
+
+/* Falling feather */
+.poem-feather {
+  position: absolute;
+  top: -60px;
+  left: 52%;
+  width: 55px;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  animation: featherFall 9s 0.8s ease-in-out forwards;
+  animation-play-state: paused;
+}
+
+@keyframes featherFall {
+  0%   { top: -60px;  opacity: 0;    transform: translateX(0)    rotate(0deg);   }
+  8%   {              opacity: 0.85;                                              }
+  55%  { top: 30vh;   transform: translateX(18px)  rotate(14deg);                }
+  78%  { top: 56vh;   transform: translateX(-12px) rotate(-7deg);                }
+  100% { top: 74vh;   opacity: 0.55; transform: translateX(4px)  rotate(5deg);   }
+}
+
+/* ── Poem container ───────────────────────────────────────── */
+.poem-container {
+  position: relative;
+  z-index: 3;
+  max-width: 620px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 2.8rem;
+  padding: 2rem 1.2rem 4rem;
+}
+
+/* Title block wrapper */
+.poem-title-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+/* Opening name in script */
+.poem-address {
+  font-family: var(--script);
+  font-size: clamp(3rem, 8vw, 5rem);
+  color: var(--gold);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-shadow: 0 0 40px rgba(232,216,176,0.22);
+}
+
+/* Emoji subtitle */
+.poem-subtitle {
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+  line-height: 1;
+  letter-spacing: 0.1em;
+}
+
+/* ── Stanzas ──────────────────────────────────────────────── */
+.poem-stanza {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+/* Indented stanzas (beach / hand sections) */
+.poem-stanza--indented {
+  padding-left: clamp(1rem, 4vw, 2.5rem);
+  border-left: 1px solid rgba(232,216,176,0.13);
+}
+
+/* Default line */
+.poem-stanza p {
+  font-family: var(--serif);
+  font-size: clamp(1rem, 2.4vw, 1.28rem);
+  font-style: italic;
+  font-weight: 300;
+  color: rgba(245,241,232,0.72);
+  letter-spacing: 0.03em;
+  line-height: 1.8;
+}
+
+/* Gold accent lines */
+.poem-stanza p.poem-line--accent {
+  color: rgba(232,216,176,0.88);
+  font-size: clamp(1.05rem, 2.6vw, 1.36rem);
+}
+
+/* Dimmer lines */
+.poem-stanza p.poem-line--light {
+  color: rgba(245,241,232,0.44);
+}
+
+/* Italic quote style */
+.poem-line--quote {
+  font-style: italic;
+  letter-spacing: 0.04em;
+}
+
+/* Bold/emphasis lines */
+.poem-line--bold {
+  font-weight: 600 !important;
+  font-style: normal !important;
+  color: var(--ivory) !important;
+  font-size: clamp(1.05rem, 2.6vw, 1.36rem);
+  letter-spacing: 0.02em;
+}
+
+/* Combined bold + accent */
+.poem-line--accent.poem-line--bold {
+  color: rgba(232,216,176,0.92) !important;
+}
+
+/* Sparse list stanza — more breathing room between items */
+.poem-stanza--list {
+  gap: 0.9rem;
+  padding-left: clamp(1rem, 4vw, 2rem);
+}
+
+/* ── SVG dividers ─────────────────────────────────────────── */
+.poem-divider {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin: -0.4rem 0;
+}
+
+.poem-divider svg {
+  width: min(280px, 78%);
+}
+
+/* ── PS block ─────────────────────────────────────────────── */
+.poem-ps-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid rgba(232,216,176,0.08);
+}
+
+.poem-ps {
+  font-family: var(--sans);
+  font-size: clamp(0.82rem, 1.7vw, 0.94rem);
+  color: rgba(245,241,232,0.36);
+  letter-spacing: 0.04em;
+}
+
+.poem-cook {
+  font-family: var(--serif);
+  font-size: clamp(0.9rem, 2vw, 1.08rem);
+  font-style: italic;
+  color: rgba(232,216,176,0.4);
+  letter-spacing: 0.05em;
+}
+
+/* ============================================================
+   SCROLL-REVEAL
+============================================================ */
+.reveal-poem {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-poem.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================================
+   SCROLLBAR
+============================================================ */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--navy); }
+::-webkit-scrollbar-thumb {
+  background: rgba(232,216,176,0.18);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(232,216,176,0.38);
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media (max-width: 600px) {
+  .poem-moon {
+    width: 40px;
+    height: 40px;
+    top: 3.5vh;
+    right: 5vw;
+    box-shadow: inset -11px -2px 0 2px rgba(232,216,176,0.5);
+  }
+
+  .poem-container {
+    gap: 2.2rem;
+    padding: 1.5rem 0.8rem 3rem;
+  }
+}
