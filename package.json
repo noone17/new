@@ -3,8 +3,9 @@
   "version": "1.0.0",
   "description": "A Little Memory from 2026 – Japanese New Year Experience",
   "scripts": {
+    "build": "python3 -c \"from pathlib import Path; required=['index.html','css/main.css','css/animations.css','css/nav.css','js/stars.js','js/sakura.js','js/fireworks.js','js/lanterns.js','js/scenes.js','js/nav.js','js/main.js']; missing=[p for p in required if not Path(p).is_file()]; assert not missing, 'Missing: '+', '.join(missing); print('Static build passed')\"",
     "start": "python3 -m http.server 3000",
-    "dev":   "python3 -m http.server 3000"
+    "dev": "python3 -m http.server 3000"
   },
   "keywords": ["japanese", "newyear", "animation"],
   "license": "UNLICENSED"

@@ -42,12 +42,18 @@
   --dur-slow:     1.6s;
   --dur-mid:      0.9s;
   --dur-fast:     0.4s;
+
+  /* Safe area insets */
+  --nav-safe:     clamp(112px, 16vh, 150px);
+  --safe-top:     clamp(24px, 5vh, 48px);
 }
 
 /* ── Base ── */
 html, body {
-  width: 100%; 
+  width: 100%;
   height: 100%;
+  height: 100dvh;
+  min-height: 100svh;
   overflow: hidden;
   background: var(--c-void);
   color: var(--t-primary);
@@ -205,6 +211,9 @@ html, body {
    ═══════════════════════════════════════════════════ */
 .scene {
   position: fixed; inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
   opacity: 0; pointer-events: none;
   display: flex; align-items: center; justify-content: center;
   overflow: hidden;
@@ -293,7 +302,8 @@ html, body {
  * --nav-safe is a logical constant used as the minimum bottom padding.
  */
 :root {
-  --nav-safe: clamp(120px, 18vh, 160px);
+  --nav-safe: clamp(112px, 16vh, 150px);
+  --safe-top: clamp(24px, 5vh, 48px);
 }
 
 .scene-content {
@@ -301,14 +311,11 @@ html, body {
   display: flex; flex-direction: column;
   align-items: center; justify-content: center;
   width: 100%; height: 100%;
-  /* Side padding only — vertical padding handled per-scene below */
-  padding-left:  clamp(24px, 5vw, 70px);
-  padding-right: clamp(24px, 5vw, 70px);
-  padding-top:   clamp(24px, 4vh, 60px);
-  /* Bottom padding always clears the nav */
-  padding-bottom: var(--nav-safe);
+  height: 100dvh;
+  padding: var(--safe-top) clamp(24px, 5vw, 70px) var(--nav-safe);
   pointer-events: none;
   box-sizing: border-box;
+  overflow: hidden;
 }
 
 /* Scene 1: centred (opening messages + button) */
@@ -341,8 +348,13 @@ html, body {
   display: flex; flex-direction: column;
   align-items: center; gap: 0;
   max-width: min(680px, 88vw);
-  text-align: center;
   width: 100%;
+  max-height: calc(100dvh - var(--safe-top) - var(--nav-safe) - 12px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(245,200,66,0.35) transparent;
+  text-align: center;
 }
 
 /* Story text */
@@ -571,7 +583,7 @@ html, body {
 /* Wish text that appears during lantern animation */
 .scene5-wish {
   position: absolute;
-  bottom: clamp(130px,20vh,195px);
+  bottom: calc(var(--nav-safe) + 14px);
   left: 50%; transform: translateX(-50%);
   text-align: center;
   white-space: nowrap;
@@ -688,10 +700,9 @@ html, body {
    RESPONSIVE
    ═══════════════════════════════════════════════════ */
 @media (max-width: 480px) {
-  .scene6-wish { bottom: 118px; white-space: normal; }
-  #hero-lantern-wrap { bottom: 170px; }
+  .scene5-wish { bottom: calc(var(--nav-safe) + 8px); white-space: normal; width: calc(100vw - 32px); }
   .wish-card { max-width: 95vw; }
-  :root { --nav-safe: clamp(110px, 20vh, 150px); }
+  :root { --nav-safe: clamp(104px, 18vh, 138px); --safe-top: clamp(20px, 4vh, 36px); }
 }
 @media (max-height: 500px) and (orientation: landscape) {
   .story-text { font-size: 0.88rem !important; line-height: 1.6 !important; }
